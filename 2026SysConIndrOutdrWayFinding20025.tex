@@ -1,0 +1,317 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line only needs to identify funding in the first footnote. If that is unnecessary, please comment on it.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{balance}
+\usepackage{makecell}
+\usepackage{hyperref}
+\usepackage{url} %for URLs
+\usepackage{listings} %for code
+\usepackage{float}
+% \usepackage{multirow}
+
+%% Code listing style set
+\lstset{frame=none,
+%   language=SQL,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{purple},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=4
+}
+
+\usepackage[letterpaper,%
+            left=0.75in,right=0.75in,top=0.75in,bottom=1in,%
+            footskip=.25in,bindingoffset=0.2in]{geometry}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\setlength{\columnsep}{0.25in}
+\begin{document}
+
+\makeatletter
+\newcommand{\linebreakand}{%
+ \end{@IEEEauthorhalign}
+ \hfill\mbox{}\par
+ \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+
+\title{Wayfinding Application{*}\\
+
+
+\footnotesize
+
+
+\thanks{We would like to acknowledge and thank the Computer Science Department and Grants in Aid fund \cite{OCGIA} at Okanagan College for supporting our research.}
+} 
+\author{
+
+   %  \IEEEauthorblockN{Nassi Ebadifard}
+   %  \IEEEauthorblockA{\textit{Computer Science} \\
+   % \textit{Okanagan College}\\
+   %  Kelowna, Canada \\
+   % 0009-0002-9087-5259}
+
+   % \and
+%Ajitesh and Josh are working on this paper 
+
+ 
+
+
+    \IEEEauthorblockN{Kristina Cormier}
+    \IEEEauthorblockA{\textit{Computer Science} \\
+   \textit{Okanagan College}\\
+   Kelowna, Canada \\
+    0009-0004-3783-9704}
+    
+          \and
+
+   \IEEEauthorblockN{Helana Jaraiseh}
+    \IEEEauthorblockA{\textit{Computing Science} \\
+   \textit{UFV}\\
+   Abbotsford, BC, Canada \\
+    0009-0000-0000-0000}
+    
+   
+   \and
+      \IEEEauthorblockN{Justin Drenka}
+    \IEEEauthorblockA{\textit{Computer Science} \\
+   \textit{UBCO}\\
+   Kelowna, Canada \\
+    0000-0000-0000-0000}
+    
+   
+   \linebreakand
+
+
+
+   \IEEEauthorblockN{Minami Sato}
+    \IEEEauthorblockA{\textit{Computer Science} \\
+   \textit{UBCO}\\
+    Kelowna, Canada \\
+   0000-0000-0000-0000}
+
+% \linebreakand
+
+
+ 
+   %       \IEEEauthorblockN{Allen ...}
+   %  \IEEEauthorblockA{\textit{Computer Science} \\
+   % \textit{Okanagan College}\\
+   % Kelowna, Canada \\
+   %  ID}
+
+%    \and
+    
+%   \IEEEauthorblockN{Ajitesh Parihar}
+%    \IEEEauthorblockA{\textit{Computer Science} \\
+%   \textit{Okanagan College}\\
+%    Kelowna, Canada \\
+%   0009-0001-3162-1470}
+    
+%   \and
+
+%     \IEEEauthorblockN{Youry Khmelevsky}
+%    \IEEEauthorblockA{\textit{Computer Science} \\
+%   \textit{Okanagan College}\\
+%    Kelowna, Canada \\
+%   0000-0002-6837-3490}
+    
+    
+
+%    \and
+    
+%\IEEEauthorblockN{Ga\'etan Hains}
+%   \IEEEauthorblockA{ \textit{LACL} \\
+%   \textit{Université Paris-Est}\\
+%   Créteil, France \\
+%   0000-0002-1687-8091} 
+    \and   
+    
+       \IEEEauthorblockN{Youry Khmelevsky}
+    \IEEEauthorblockA{\textit{Computer Science} \\
+   \textit{Okanagan College}\\
+    Kelowna, Canada \\
+   0000-0002-6837-3490}
+
+  %   \and
+    
+  %   \IEEEauthorblockN{Albert Wong}   \IEEEauthorblockA{\textit{Mathematics and Statistics} 
+  % \\   \textit{Langara College}\\
+  %  Vancouver, Canada \\
+  %  0000-0002-0669-4352}
+   
+ 
+
+
+}
+
+\maketitle
+
+\begin{abstract}
+Indoor navigation within complex multi-level buildings such as airports, malls, and universities can be very complicated and stressful, especially when time is a factor. This project explores both online and offline solutions to indoor and outdoor navigation within these types of buildings, using a way-finding application. 
+ 
+\end{abstract}
+
+
+
+\section{Introduction}
+
+
+Many places still use older systems, such as stationary information kiosks with a map that indicates your current location, allows you to set your destination, and shows you the route. From there you must remember the route, as this is not a portable solution. These systems are outdated and complicated when it comes to multilevels. Multiple organizations are recognizing this issue and shifting toward modern digital solutions.
+
+
+"The YYC Calgary International Airport Interactive Maps tool includes all amenities, restaurants, retail and security checkpoints, from curb-to-gate. You can use this tool to search for the service or amenity that you need, then create step-by-step directions to help you navigate the facilities at YYC with ease." 
+% https://www.yyc.com/en-us/at-the-airport/terminal-maps#:~:text=The%20YYC%20Calgary%20International%20Airport,facilities%20at%20YYC%20with%20ease.
+
+West Edmonton mall website www.wem.ca offers a map that allows you to set your destination and current location and it will show you the route including multi-level selections. It also uses vector images that allow users to click on a location and set it as current or desired location.
+%https://www.wem.ca/directory/map
+
+The University of Windsor states "Users can quickly search and find campus buildings, services, and selected classrooms across campus through the easy-to-use app. CampusGo’s intuitive interface also labels designated entrances, exits, and the location of QR scanners in each building as part of the University’s Return to Campus health and safety protocols.
+
+CampusGo was created by Mapsted, the world's leading indoor positioning system developers. Indoor navigation is precise to within three metres and requires no WIFI or GPS positioning beacons."
+% https://www.uwindsor.ca/itservices/2021-10-28/smart-campus-technology-and-app-support-easier-wayfinding-uwindsor
+
+% The quotes are direct quotes so they need to be summarized. They are from websites so we will not have a primary author or year to reference.
+
+\section{Existing Works}
+
+Existing work here - minimum of 15-25 references. Better to have a few more.
+
+Summarize the main idea and results. Reference the primary author and year for each.
+
+
+
+\section{System Architecture and Design}
+
+\subsection{Database Architecture and Design}
+
+Describe, add tables, and images. Offline. SQLite. Postrges. Docker (containerized). Flexible (for scaling). 
+
+[Can be under system design?]Our database schema is designed to be flexible. It is intended to scale with ease, allowing future growth without disrupting existing functionality. 
+
+Furthermore, it is containerized using Docker. This allowed the same database to be used for both native and cross-platform approaches. 
+
+Postgres for online services. 
+We also used SQLite, which offered offline solutions. 
+SQLite enables the offline service available by storing the data in a device and once the device is connected to the network, it synchronizes the remote database, Postgres database, and update its data and receives the latest changes from the remote database. 
+
+Although our database is flexible, scalable, and portable, we have future work planned for improvements. 
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{images/db-architecture.png}
+\caption{Database Architecture and Design}
+\label{fig: Database Architecture and Design}
+\end{figure}
+
+As shown in Fig.~\ref{fig:dw_design}, the database schema is containerized, can be shared, and is flexible for future growth...
+
+\subsection{System Architecture}
+
+List of points of interest and search box with auto-suggestion
+The list has all of the available locations that the user can choose as their destination or their current location. The search box takes what user types and shows the list of location that includes the user input. The list gets updated as the user types. 
+
+QR Scanner for current location
+The user can scan a QR code using built-in camera and the respective location of the scanned QR code will be used as their current location. 
+
+Dijkstra's Shortest Path Alogrithm. 
+Dijkstra's shortest path alogrithm uses the location that the user chose to find a path. The usage of this algorithm enabled path finding time under 2 seconds in both online and offline. 
+
+Vector images for maps.
+Our maps used vector images, stacked on top of each other. The path from the user's current location to their destination. Users can click on the highlighted areas of the vector images to set that as their location or destination.
+
+Flutter 3D map extension.
+We also used a built-in extension for our 3D map feature
+
+
+\subsection{Systems Design}
+[System design: maintainability, scalability or how we use those tech stacks to achieve the goals]
+
+Cross-platform.
+Our design uses Flutter to allow for cross-platform features. All of our features were tested on simulators, emulators, Android phones, and iPhones. 
+
+Search option, list option. 
+There is also a list of location so the users can choose their destination or their current location, as well as a search bar that shows the auto-suggestion from the user input. The chosen location for the user's destination and their current location are used to generate the path.
+
+Overall: The users choose their destination from the list of point of interests or type the location name in the search bar and select the location appears under the search box. After that, they choose their location as they did for their destination. They can also use the QR code to set their location. After they click the button “Find a path”, the vector image of the map takes the screen and it shows a path from the user’s current location to their destination. Once they choose their current location, they can press the button “Find a path”. This uses the destination and the user’s current location to generate the path and this path will show up on the map of the vector image.  If the user wants to change their destination or location, they can do so by licking "set as destination" or "set as current location" after clicking the node of the location. 
+
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\columnwidth]{images/system-architecture.png}
+    \caption{System Architecture and Design}
+    \label{fig: System Architecture and Design}
+\end{figure}
+
+The illustration shown in Fig.~\ref{fig: ETL-Workflow-2} depicts the overall architecture and design of the system.
+
+
+
+
+
+\section{The Prototype Implementation and Testing}
+
+Explain VPN, 
+Remote Desktop, 
+Anything used to deploy the application. 
+Explain the general results. 
+uses crosswalks when outdoors
+
+
+\section{Future Works}
+
+\setlength{\fboxrule}{2pt}
+Explain ways to improve such as a better path-finding algorithm, why parking lots should have it's own table in DB, accessibility improvements, other fixes, and real-time indoor and outdoor location tracking. 
+
+Real-time location tracking is one of the main features we would like to work on next, as time did not permit, for this study. We were able to come up with a free solution that we feel would work if we did have more time. 
+
+Security and Access Control always have room for improvement. We would like to invest more time in to this as well.
+
+One important feature that could use some improvement is the accessibility features. Currently, the app is set by default to use elevators instead of stairs, but there are other features such as audio for the visually impaired, and turn by turn navigation. This would be assisted by the turn-by-turn navigation. Unfortunately, QR codes are not the best option for anyone who is visually impaired either. 
+
+We did notice one issue with our database that could be fixed by creating another table. This is because we included parking in the floors table, but it should be its own table. We noticed the issue when the path involved both indoor and outdoor navigation. 
+ 
+Furthermore, visitor information could use some updates. Some important areas have information for visitors but some of them are missing values, such as phone number or hours of service.
+ 
+Chat bots is a feature we discussed and could be a very useful tool. Unfortunately this feature was a lower proirity and we did not put very much thought or effort into it yet.  
+ 
+We would have loved to have more time to work on Pathfinding Optimization using AI and Machine Learning (ML). At this time we are using Dijkstra's Shortest Path Algorithm, but we feel that A* with AI and ML would be a more optimal solution.
+ 
+This project was a small-scale prototype. If we were to continue, it would involve further expansion with more buildings and improving some of the features discussed above.
+
+
+\section{CONCLUSION}
+Indoor wayfinding systems have many digital solutions. Some require subscriptions and third parties while other options are free to everyone and they can offer different benefits including offline options. Users are looking for mobile-friendly, intuitive solutions for indoor/outdoor navigation systems, and businesses are looking for cost-effective and intuitive solutions. 
+
+
+\section*{ACKNOWLEDGMENTS}
+Youry K (COSC OC), Raymon L (COMP UBCO), Halia V (Dean COSC OC). Several students from OC, UBCO, and UFV have contributed to a previous part of this project, which led to this study. We thank all of them for their contributions. 
+
+
+\balance
+
+\bibliographystyle{IEEEtran}
+
+\bibliography{2AlgorithmicTr.bib, 2tempBIB.bib, WCCCE23.bib, 1tempBIB.bib}
+
+\end{document}
